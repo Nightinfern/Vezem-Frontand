@@ -1,1 +1,15 @@
-{}
+{
+  "ignore_dirs": [
+    "node_modules",
+    "android/app/build",
+    "android/build",
+    "ios/build",
+    "ios/Pods",
+    ".git",
+    ".gradle",
+    ".idea",
+    "coverage",
+    ".yarn",
+    "vendor/bundle"
+  ]
+}
