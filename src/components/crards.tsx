@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Order } from '../../apps/home/data/orders';
+import { Order } from '../apps/home/data/orders';
 
 interface OrderCardProps {
   from: string;
