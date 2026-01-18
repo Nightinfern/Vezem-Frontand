@@ -1,11 +1,13 @@
 import React from 'react';
 import { View, StyleSheet, FlatList, Text } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { OrderCardWithStatus } from '../data/OrderCardWithStatus';
 import { MyOrder } from '../data/orders';
 import { useOrders } from '../hooks';
 
 const Orders = () => {
   const { orders } = useOrders();
+  const insets = useSafeAreaInsets();
 
   const renderItem = ({ item }: { item: MyOrder }) => (
     <OrderCardWithStatus
@@ -31,7 +33,10 @@ const Orders = () => {
           data={orders}
           renderItem={renderItem}
           keyExtractor={(item) => String(item.id)}
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={[
+            styles.listContent,
+            { paddingBottom: Math.max(insets.bottom, 20) + 100 },
+          ]}
         />
       </View>
     </View>
@@ -43,20 +48,20 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
-  
   title: {
     left: 22,
-    color: 'black',
+    color: '#1A1A1A',
     fontWeight: '700',
-    fontSize: 31,
+    fontSize: 35,
+    letterSpacing: -0.5,
   },
   content: {
     marginTop: 10,
     flex: 1,
   },
   header: {
-    marginTop: 70,
-    marginBottom: 20,
+    marginTop: 120,
+    marginBottom: 7,
   },
   listContent: {
     paddingVertical: 8,

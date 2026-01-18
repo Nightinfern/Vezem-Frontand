@@ -27,17 +27,24 @@ export const SearchInput: React.FC<SearchInputProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: 16,
-    paddingVertical: 22,
+    paddingHorizontal: 22,
+    paddingVertical: 20,
     backgroundColor: '#FFFFFF',
   },
   input: {
-    backgroundColor: '#F5F5F5',
-    borderRadius: 20,
-    paddingHorizontal: 16,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: '#FFDB4D',
+    paddingHorizontal: 20,
     paddingVertical: 18,
-    fontSize: 18,
+    fontSize: 16,
     color: '#1A1A1A',
+    shadowColor: '#FFDB4D',
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
 });
 

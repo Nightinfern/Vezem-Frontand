@@ -45,7 +45,7 @@ const TripHistory = () => {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.header, { paddingTop: insets.top + 55 }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 10 }]}>
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}>
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
   },
   header: {
     marginBottom: 20,
-    paddingHorizontal: 16,
+    paddingHorizontal: 22,
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -82,9 +82,10 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   title: {
-    fontSize: 31,
+    fontSize: 28,
     fontWeight: '700',
     color: '#1A1A1A',
+    letterSpacing: -0.5,
   },
   content: {
     flex: 1,

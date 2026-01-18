@@ -27,7 +27,6 @@ export const useRegisterHandlers = ({
         hasLicense,
         birthDate,
       });
-      // Логика регистрации
     }
   };
 

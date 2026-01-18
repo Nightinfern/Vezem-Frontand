@@ -107,7 +107,7 @@ const Settings = () => {
         <Switch
           value={notificationsEnabled}
           onValueChange={setNotificationsEnabled}
-          trackColor={{ false: '#E0E0E0', true: '#000000' }}
+          trackColor={{ false: '#E5E5E5', true: '#FFDB4D' }}
           thumbColor="#FFFFFF"
         />
       ),
@@ -155,25 +155,26 @@ const Settings = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#FFFFFF',
   },
   header: {
     backgroundColor: '#FFFFFF',
-    paddingHorizontal: 16,
+    paddingHorizontal: 22,
     paddingBottom: 12,
     flexDirection: 'row',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: '#F5F5F5',
+    borderBottomColor: '#F3F4F6',
   },
   backButton: {
     marginRight: 16,
     padding: 4,
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 28,
+    fontWeight: '700',
     color: '#1A1A1A',
+    letterSpacing: -0.5,
   },
   content: {
     flex: 1,

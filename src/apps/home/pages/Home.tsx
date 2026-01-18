@@ -1,57 +1,65 @@
-import React from 'react';
-import { View, StyleSheet, FlatList, Text, ScrollView } from 'react-native';
-import { OrderCard } from '../../../components/crards';
-import { CategoryCard } from '../../../components/CategoryCard';
-import { ordersData, Order, categoriesData } from '../data/orders';
-import { useHomeFilters, useHomeHandlers } from '../hooks';
+import React, { useEffect, useState } from 'react';
+import { Keyboard, ScrollView, StyleSheet, Text, View } from 'react-native';
+import TaxiBottomSheet from '../../../components/TaxiBottomSheet';
+import TaxiDestinationButton from '../../../components/TaxiDestinationButton';
+import TaxiMapMock from '../../../components/TaxiMapMock';
+import TaxiOrderButton from '../../../components/TaxiOrderButton';
+import TaxiServiceList from '../../../components/TaxiServiceList';
 
 const Home = () => {
-  const { selectedCategory, setSelectedCategory } = useHomeFilters();
-  const { handleOrderPress } = useHomeHandlers();
+  const [activeService, setActiveService] = useState('standard');
+  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
 
-  const renderItem = ({ item }: { item: Order }) => (
-    <OrderCard
-      from={item.from}
-      to={item.to}
-      date={item.date}
-      departureTime={item.departureTime}
-      price={item.price}
-      weight={item.weight}
-      firstName={item.firstName}
-      lastName={item.lastName}
-      order={item}
-      onPress={() => handleOrderPress(item)}
-    />
-  );
+  useEffect(() => {
+    const keyboardWillShow = Keyboard.addListener('keyboardDidShow', () => {
+      setIsKeyboardVisible(true);
+    });
+    const keyboardWillHide = Keyboard.addListener('keyboardDidHide', () => {
+      setIsKeyboardVisible(false);
+    });
+
+    return () => {
+      keyboardWillShow.remove();
+      keyboardWillHide.remove();
+    };
+  }, []);
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Водители готовые помочь</Text>
-      </View>
-      <View style={styles.content}>
-        <View style={styles.categoriesSection}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.categoriesContainer}>
-            {categoriesData.map((category) => (
-              <CategoryCard
-                key={category.id}
-                name={category.name}
-                isActive={selectedCategory === category.id}
-                onPress={() => setSelectedCategory(category.id)}
+ 
+      <TaxiMapMock />
+      <TaxiBottomSheet
+        position="bottom"
+        initialSnap="mid"
+        collapsedHeight={170}
+        tapToExpand>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.sheetContent}>
+          <View style={styles.headerBlock}>
+            <Text style={styles.headerTitle}>Укажи адресс</Text>
+            <Text style={styles.headerSubtitle}>Быстро, по фиксированным тарифам</Text>
+          </View>
+
+          <TaxiDestinationButton onPress={() => {}} />
+
+          {!isKeyboardVisible && (
+            <>
+              <View style={styles.sectionHeader}>
+                <Text style={styles.sectionTitle}>Выбери тариф</Text>
+                <Text style={styles.headerSubtitle}>Быстро, по фиксированным тарифам</Text>
+              </View>
+
+              <TaxiServiceList
+                activeId={activeService}
+                onSelect={(id) => setActiveService(id)}
               />
-            ))}
-          </ScrollView>
-        </View>
-        <FlatList
-          data={ordersData}
-          renderItem={renderItem}
-          keyExtractor={(item) => String(item.id)}
-          contentContainerStyle={styles.listContent}
-        />
-      </View>
+
+              <TaxiOrderButton title="Заказать" onPress={() => {}} />
+            </>
+          )}
+        </ScrollView>
+      </TaxiBottomSheet>
     </View>
   );
 };
@@ -61,42 +69,35 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
-  title: {
-    left: 22,
-    color: 'black',
-    fontWeight: '700',
-    fontSize: 22,
+  sheetContent: {
+    paddingBottom: 40,
+    paddingTop: 10,
   },
-  content: {
-    marginTop: 5,
-    flex: 1,
-  },
-  header: {
-    marginTop: 70,
-    marginBottom: 20,
-  },
-  logoContainer: {
-    paddingHorizontal: 16,
+  headerBlock: {
     paddingTop: 8,
-    paddingBottom: 8,
-    alignItems: 'flex-start',
+    paddingBottom: 24,
   },
-  categoriesSection: {
-    marginBottom: 20,
-    paddingLeft: 16,
-  },
-  categoriesContainer: {
-    paddingRight: 16,
-  },
-  sectionTitle: {
-    fontSize: 18,
+  headerTitle: {
+    fontSize: 28,
     fontWeight: '700',
     color: '#1A1A1A',
-    marginBottom: 12,
-    paddingHorizontal: 16,
+    letterSpacing: -0.5,
   },
-  listContent: {
-    paddingVertical: 8,
+  headerSubtitle: {
+    marginTop: 8,
+    fontSize: 16,
+    color: '#666666',
+    lineHeight: 22,
+  },
+  sectionHeader: {
+    marginTop: 32,
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#1A1A1A',
+    letterSpacing: -0.3,
   },
 });
 

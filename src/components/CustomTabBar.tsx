@@ -13,10 +13,10 @@ export const CustomTabBar: React.FC<BottomTabBarProps> = ({
   navigation,
 }) => {
   const insets = useSafeAreaInsets();
-  const bottomPadding = Platform.OS === 'ios' ? Math.max(insets.bottom, 28) : 65;
+  const topPadding = Platform.OS === 'ios' ? Math.max(insets.top, 12) : 12;
 
   const getIcon = (routeName: string, isFocused: boolean) => {
-    const iconColor = isFocused ? '#FFFFFF' : '#888888';
+    const iconColor = isFocused ? '#FFFFFF' : '#666666';
     const iconSize = 24;
 
     switch (routeName) {
@@ -34,7 +34,12 @@ export const CustomTabBar: React.FC<BottomTabBarProps> = ({
   };
 
   return (
-    <View style={[styles.container, { paddingBottom: bottomPadding }]}>
+    <View
+      style={[
+        styles.container,
+        styles.containerTop,
+        { paddingTop: topPadding },
+      ]}>
       <View style={styles.tabBar}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
@@ -81,29 +86,31 @@ export const CustomTabBar: React.FC<BottomTabBarProps> = ({
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
-    bottom: 0,
     left: 0,
     right: 0,
     alignItems: 'center',
     paddingHorizontal: 16,
   },
+  containerTop: {
+    top: 0,
+  },
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: '#000000',
+    backgroundColor: '#1A1A1A',
     borderRadius: 20,
     paddingVertical: 20,
     paddingHorizontal: 20,
     minHeight: 64,
     alignItems: 'center',
     justifyContent: 'space-around',
-    shadowColor: '#000',
+    shadowColor: '#000000',
     shadowOffset: {
       width: 0,
-      height: 4,
+      height: 2,
     },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.1,
     shadowRadius: 8,
-    elevation: 8,
+    elevation: 4,
     width: '100%',
     maxWidth: 400,
   },

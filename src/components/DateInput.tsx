@@ -47,7 +47,7 @@ export const DateInput: React.FC<DateInputProps> = ({
       <TextInput
         style={styles.input}
         placeholder={placeholder}
-        placeholderTextColor="#999"
+        placeholderTextColor="#9CA3AF"
         value={value ? formatDate(value) : ''}
         onChangeText={handleChangeText}
         keyboardType="number-pad"
@@ -64,13 +64,18 @@ const styles = StyleSheet.create({
   input: {
     width: '100%',
     borderWidth: 1,
-    borderColor: '#000000',
-    borderRadius: 20,
-    paddingHorizontal: 16,
-    paddingVertical: 20,
+    borderColor: '#E5E5E5',
+    borderRadius: 12,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
     fontSize: 16,
-    color: '#1A1A1A',
+    color: '#111827',
     backgroundColor: '#FFFFFF',
+    shadowColor: '#000000',
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
   },
 });
 

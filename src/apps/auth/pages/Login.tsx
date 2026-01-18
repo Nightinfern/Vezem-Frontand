@@ -5,6 +5,7 @@ import { EmailInput } from '../../../components/EmailInput';
 import { PasswordInput } from '../../../components/PasswordInput';
 import { CheckboxInput } from '../../../components/CheckboxInput';
 import { useLoginForm, useLoginHandlers } from '../hooks';
+import VezemLogo from '../../../assets/svg/vezem-logo-taxi-large.svg';
 
 interface LoginProps {
   setAuthenticated: (value: boolean) => void;
@@ -34,6 +35,9 @@ const Login = ({ setAuthenticated }: LoginProps) => {
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}>
+        <View style={styles.logoContainer}>
+          <VezemLogo width={300} height={100} />
+        </View>
         <View style={styles.header}>
           <Text style={styles.title}>Вход</Text>
           <Text style={styles.subtitle}>
@@ -115,8 +119,14 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 22,
-    paddingTop: 100,
+    paddingTop: 40,
     paddingBottom: 20,
+  },
+  logoContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 40,
+    marginTop: 20,
   },
   header: {
     marginBottom: 40,
@@ -151,19 +161,29 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: '#E5E5E5',
+    shadowColor: '#000000',
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
   },
   buttonActive: {
-    backgroundColor: '#000000',
-    borderColor: '#000000',
+    backgroundColor: '#FFDB4D',
+    borderColor: '#FFDB4D',
+    shadowColor: '#FFDB4D',
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   buttonText: {
-    color: '#999999',
+    color: '#9CA3AF',
     fontSize: 17,
     fontWeight: '600',
   },
   buttonTextActive: {
-    color: '#FFFFFF',
+    color: '#1A1A1A',
   },
   linksContainer: {
     flexDirection: 'row',

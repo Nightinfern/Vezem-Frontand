@@ -1,5 +1,5 @@
-import { Order } from '../../../home/data/orders';
-import { ordersData } from '../../../home/data/orders';
+import { Order } from '../../home/data/orders';
+import { ordersData } from '../../home/data/orders';
 
 export interface ChatItem {
   id: string;

@@ -48,7 +48,7 @@ const ChatList = () => {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.header, { paddingTop: insets.top + 55 }]}>
+      <View style={[styles.header, { paddingTop: insets.top +100 }]}>
         <Text style={styles.title}>Чаты</Text>
       </View>
       <FlatList
@@ -68,31 +68,32 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   header: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 22,
     paddingBottom: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#F5F5F5',
+    borderBottomColor: '#F3F4F6',
   },
   title: {
-    fontSize: 31,
+    fontSize: 38,
     fontWeight: '700',
     color: '#1A1A1A',
+    letterSpacing: -0.5,
   },
   listContent: {
     paddingVertical: 8,
   },
   chatItem: {
     flexDirection: 'row',
-    paddingHorizontal: 16,
+    paddingHorizontal: 22,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F5F5F5',
+    borderBottomColor: '#F3F4F6',
   },
   avatar: {
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#F3F4F6',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
@@ -136,7 +137,7 @@ const styles = StyleSheet.create({
     minWidth: 20,
     height: 20,
     borderRadius: 10,
-    backgroundColor: '#000000',
+    backgroundColor: '#FFDB4D',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 6,
@@ -144,7 +145,7 @@ const styles = StyleSheet.create({
   unreadText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#FFFFFF',
+    color: '#1A1A1A',
   },
 });
 

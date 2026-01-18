@@ -47,12 +47,12 @@ const LocationIcon = () => (
   <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
     <Path
       d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z"
-      stroke="#666"
+      stroke="#666666"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    <Circle cx="12" cy="10" r="3" stroke="#666" strokeWidth="2" />
+    <Circle cx="12" cy="10" r="3" stroke="#666666" strokeWidth="2" />
   </Svg>
 );
 
@@ -60,7 +60,7 @@ const ClockIcon = () => (
   <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
     <Path
       d="M12 8V12L15 15M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
-      stroke="#666"
+      stroke="#666666"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -72,7 +72,7 @@ const WeightIcon = () => (
   <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
     <Path
       d="M6 9H18M6 9L4 7V5C4 4.44772 4.44772 4 5 4H19C19.5523 4 20 4.44772 20 5V7L18 9M6 9V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V9M10 12H14"
-      stroke="#666"
+      stroke="#666666"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -229,57 +229,64 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   header: {
-    marginBottom: 20,
-    paddingHorizontal: 16,
+    marginBottom: 24,
+    paddingHorizontal: 22,
     flexDirection: 'row',
     alignItems: 'center',
   },
   backButton: {
     marginRight: 16,
-    padding: 4,
+    padding: 6,
   },
   headerTitle: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: '700',
     color: '#1A1A1A',
+    letterSpacing: -0.5,
   },
   content: {
     flex: 1,
   },
   scrollContent: {
-    paddingTop: 8,
+    paddingTop: 4,
   },
   infoCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 20,
+    padding: 22,
     marginHorizontal: 16,
     marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
+    shadowColor: '#000000',
     shadowOpacity: 0.05,
-    shadowRadius: 3,
-    elevation: 2,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
   },
   driverSection: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 20,
   },
   driverAvatar: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: '#F5F5F5',
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 12,
+    marginRight: 14,
+    borderWidth: 1,
+    borderColor: '#E5E5E5',
+    shadowColor: '#000000',
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 3,
   },
   driverInitials: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: '700',
     color: '#1A1A1A',
   },
@@ -287,34 +294,35 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   driverName: {
-    fontSize: 18,
+    fontSize: 19,
     fontWeight: '600',
     color: '#1A1A1A',
-    marginBottom: 4,
+    marginBottom: 6,
+    letterSpacing: -0.3,
   },
   driverLabel: {
     fontSize: 14,
-    color: '#666',
+    color: '#666666',
+    fontWeight: '500',
   },
   divider: {
     height: 1,
-    backgroundColor: '#F5F5F5',
-    marginVertical: 16,
+    backgroundColor: '#F0F0F0',
+    marginVertical: 20,
   },
   routeCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 20,
+    padding: 22,
     marginHorizontal: 16,
     marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
+    shadowColor: '#000000',
     shadowOpacity: 0.05,
-    shadowRadius: 3,
-    elevation: 2,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
   },
   routeSection: {
     marginBottom: 0,
@@ -322,39 +330,44 @@ const styles = StyleSheet.create({
   routeItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 18,
   },
   routeLine: {
     width: 2,
-    height: 20,
-    backgroundColor: '#F5F5F5',
+    height: 24,
+    backgroundColor: '#E5E5E5',
     marginLeft: 10,
-    marginBottom: 16,
+    marginBottom: 18,
+    borderRadius: 1,
   },
   iconWrapper: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#F5F5F5',
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FAFAFA',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 12,
+    marginRight: 14,
+    borderWidth: 1,
+    borderColor: '#E5E5E5',
   },
   routeText: {
     flex: 1,
   },
   routeLabel: {
     fontSize: 13,
-    color: '#666',
-    marginBottom: 4,
+    color: '#666666',
+    marginBottom: 6,
+    fontWeight: '500',
   },
   routeValue: {
     fontSize: 16,
     fontWeight: '600',
     color: '#1A1A1A',
+    letterSpacing: -0.2,
   },
   detailsSection: {
-    marginTop: 8,
+    marginTop: 4,
   },
   detailRow: {
     flexDirection: 'row',
@@ -370,46 +383,55 @@ const styles = StyleSheet.create({
   },
   detailLabel: {
     fontSize: 13,
-    color: '#666',
-    marginBottom: 4,
+    color: '#666666',
+    marginBottom: 6,
+    fontWeight: '500',
   },
   detailValue: {
     fontSize: 15,
     fontWeight: '600',
     color: '#1A1A1A',
+    letterSpacing: -0.2,
   },
   priceSection: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingTop: 4,
   },
   priceLabel: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '600',
     color: '#1A1A1A',
+    letterSpacing: -0.3,
   },
   priceValue: {
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: '700',
     color: '#1A1A1A',
+    letterSpacing: -0.5,
   },
   chatInfoCard: {
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#FAFAFA',
     borderRadius: 12,
-    padding: 20,
+    padding: 22,
     marginHorizontal: 16,
     marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#F0F0F0',
   },
   chatTitle: {
     fontSize: 18,
     fontWeight: '600',
     color: '#1A1A1A',
-    marginBottom: 8,
+    marginBottom: 10,
+    letterSpacing: -0.3,
   },
   chatDescription: {
     fontSize: 14,
-    color: '#666',
-    lineHeight: 20,
+    color: '#666666',
+    lineHeight: 22,
+    fontWeight: '400',
   },
   buttonCard: {
     backgroundColor: '#FFFFFF',
@@ -417,28 +439,33 @@ const styles = StyleSheet.create({
     padding: 4,
     marginHorizontal: 16,
     marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
+    shadowColor: '#000000',
     shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 2,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
   },
   chatButton: {
-    backgroundColor: '#000000',
+    backgroundColor: '#FFDB4D',
     borderRadius: 10,
-    paddingVertical: 16,
+    paddingVertical: 18,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    shadowColor: '#FFDB4D',
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   chatButtonText: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '600',
-    color: '#FFFFFF',
-    marginLeft: 8,
+    color: '#1A1A1A',
+    marginLeft: 10,
+    letterSpacing: 0.3,
   },
 });
 

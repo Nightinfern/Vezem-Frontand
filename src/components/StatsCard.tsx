@@ -41,17 +41,16 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 20,
+    padding: 22,
     marginHorizontal: 16,
     marginVertical: 8,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
+    shadowColor: '#000000',
     shadowOpacity: 0.05,
-    shadowRadius: 3,
-    elevation: 2,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
   },
   title: {
     fontSize: 18,
@@ -79,12 +78,13 @@ const styles = StyleSheet.create({
   },
   statLabel: {
     fontSize: 14,
-    color: '#666',
+    color: '#666666',
+    fontWeight: '500',
   },
   divider: {
     width: 1,
     height: 40,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#F3F4F6',
   },
 });
 

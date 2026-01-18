@@ -60,7 +60,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
       <TextInput
         style={styles.input}
         placeholder={placeholder}
-        placeholderTextColor="#999"
+        placeholderTextColor="#9CA3AF"
         value={value}
         onChangeText={onChangeText}
         secureTextEntry={!isVisible}
@@ -85,18 +85,23 @@ const styles = StyleSheet.create({
   input: {
     width: '100%',
     borderWidth: 1,
-    borderColor: '#000000',
-    borderRadius: 20,
-    paddingHorizontal: 16,
-    paddingVertical: 20,
+    borderColor: '#E5E5E5',
+    borderRadius: 12,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
     paddingRight: 50,
     fontSize: 16,
-    color: '#1A1A1A',
+    color: '#111827',
     backgroundColor: '#FFFFFF',
+    shadowColor: '#000000',
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
   },
   eyeButton: {
     position: 'absolute',
-    right: 16,
+    right: 20,
     top: '50%',
     transform: [{ translateY: -10 }],
     padding: 4,

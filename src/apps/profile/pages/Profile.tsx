@@ -94,11 +94,11 @@ const styles = StyleSheet.create({
   },
   wrapper: {
     flex: 1,
-    marginTop: 60,
+    marginTop: 110,
   },
   header: {
-    marginTop: 70,
-    marginBottom: 20,
+    marginTop: 20,
+    marginBottom: 50,
     paddingHorizontal: 16,
   },
   logoContainer: {

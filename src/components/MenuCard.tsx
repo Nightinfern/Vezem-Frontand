@@ -20,7 +20,7 @@ const ArrowIcon = () => (
   <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
     <Path
       d="M9 18L15 12L9 6"
-      stroke="#666"
+      stroke="#666666"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -66,21 +66,20 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginHorizontal: 16,
     marginVertical: 8,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
+    shadowColor: '#000000',
     shadowOpacity: 0.05,
-    shadowRadius: 3,
-    elevation: 2,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
     overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
   },
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: 16,
+    padding: 18,
   },
   menuItemLeft: {
     flexDirection: 'row',
@@ -88,20 +87,21 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   iconContainer: {
-    marginRight: 12,
+    marginRight: 14,
   },
   menuItemText: {
     fontSize: 16,
     fontWeight: '600',
     color: '#1A1A1A',
+    letterSpacing: -0.2,
   },
   menuItemTextDestructive: {
     color: '#FF3B30',
   },
   divider: {
     height: 1,
-    backgroundColor: '#F5F5F5',
-    marginLeft: 16,
+    backgroundColor: '#F3F4F6',
+    marginLeft: 18,
   },
 });
 

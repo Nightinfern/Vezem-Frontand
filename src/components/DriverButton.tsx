@@ -19,7 +19,7 @@ export const DriverButton: React.FC<DriverButtonProps> = ({
       disabled={disabled || loading}
       activeOpacity={0.8}>
       {loading ? (
-        <ActivityIndicator color="#FFFFFF" />
+        <ActivityIndicator color="#1A1A1A" />
       ) : (
         <Text style={styles.buttonText}>Стать водителем</Text>
       )}
@@ -29,7 +29,7 @@ export const DriverButton: React.FC<DriverButtonProps> = ({
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: '#000000',
+    backgroundColor: '#FFDB4D',
     borderRadius: 12,
     paddingVertical: 16,
     paddingHorizontal: 24,
@@ -37,23 +37,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginHorizontal: 16,
     marginVertical: 8,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowColor: '#000000',
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
   },
   buttonDisabled: {
-    backgroundColor: '#666666',
+    backgroundColor: '#F5F5F5',
     opacity: 0.6,
   },
   buttonText: {
     fontSize: 16,
-    fontWeight: '700',
-    color: '#FFFFFF',
+    fontWeight: '600',
+    color: '#1A1A1A',
   },
 });
 

@@ -162,9 +162,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   header: {
-    marginTop: 70,
+    marginTop: 20,
     marginBottom: 20,
-    paddingHorizontal: 16,
+    paddingHorizontal: 22,
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -173,9 +173,10 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   title: {
-    fontSize: 31,
+    fontSize: 28,
     fontWeight: '700',
     color: '#1A1A1A',
+    letterSpacing: -0.5,
   },
   content: {
     flex: 1,
@@ -191,7 +192,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#1A1A1A',
     marginBottom: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: 22,
   },
 });
 

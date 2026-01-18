@@ -46,8 +46,8 @@ const styles = StyleSheet.create({
   checkbox: {
     width: 24,
     height: 24,
-    borderWidth: 1,
-    borderColor: '#000000',
+    borderWidth: 1.5,
+    borderColor: '#E5E5E5',
     borderRadius: 6,
     marginRight: 12,
     alignItems: 'center',
@@ -55,8 +55,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   checkboxChecked: {
-    backgroundColor: '#000000',
-    borderColor: '#000000',
+    backgroundColor: '#4CAF50',
+    borderColor: '#4CAF50',
   },
   label: {
     fontSize: 16,

@@ -53,7 +53,7 @@ const SupportChat = () => {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}>
-      <View style={[styles.header, { paddingTop: insets.top + 55 }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 102 }]}>
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}>
@@ -129,7 +129,7 @@ const SupportChat = () => {
           onPress={handleSend}
           disabled={!message.trim()}
           activeOpacity={0.8}>
-          <SendIcon width={20} height={20} color="#FFFFFF" />
+          <SendIcon width={20} height={20} color="#1A1A1A" />
         </TouchableOpacity>
       </View>
     </KeyboardAvoidingView>
@@ -139,16 +139,16 @@ const SupportChat = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#FFFFFF',
   },
   header: {
     backgroundColor: '#FFFFFF',
-    paddingHorizontal: 16,
+    paddingHorizontal: 22,
     paddingBottom: 12,
     flexDirection: 'row',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: '#F5F5F5',
+    borderBottomColor: '#F3F4F6',
   },
   backButton: {
     marginRight: 16,
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 4,
   },
   userBubble: {
-    backgroundColor: '#000000',
+    backgroundColor: '#FFDB4D',
     borderTopRightRadius: 4,
   },
   messageImage: {
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     color: '#1A1A1A',
   },
   userText: {
-    color: '#FFFFFF',
+    color: '#1A1A1A',
   },
   messageTime: {
     fontSize: 11,
@@ -229,16 +229,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     flexDirection: 'row',
     alignItems: 'flex-end',
-    paddingHorizontal: 16,
+    paddingHorizontal: 22,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#F5F5F5',
+    borderTopColor: '#F3F4F6',
   },
   attachButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#F3F4F6',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 8,
@@ -246,7 +246,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#F3F4F6',
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 10,
@@ -259,14 +259,14 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#000000',
+    backgroundColor: '#FFDB4D',
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 8,
     marginBottom: 8,
   },
   sendButtonDisabled: {
-    backgroundColor: '#CCCCCC',
+    backgroundColor: '#F5F5F5',
   },
 });
 

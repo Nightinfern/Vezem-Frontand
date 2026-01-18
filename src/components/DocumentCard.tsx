@@ -71,11 +71,11 @@ export const DocumentCard: React.FC<DocumentCardProps> = ({
   };
 
   const getIconBackgroundColor = () => {
-    return '#F5F5F5';
+    return '#F3F4F6';
   };
 
   const getBadgeBackgroundColor = () => {
-    return '#F5F5F5';
+    return '#F3F4F6';
   };
 
   return (
@@ -139,19 +139,18 @@ export const DocumentCard: React.FC<DocumentCardProps> = ({
 const styles = StyleSheet.create({
   card: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    borderRadius: 12,
     padding: 24,
     marginVertical: 8,
     marginHorizontal: 16,
     minHeight: 200,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
+    shadowColor: '#000000',
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 1,
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
   },
   content: {
     flexDirection: 'column',
